@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>🌙 Cinematic Birthday Surprise 🌸</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  color: white;
+  background: radial-gradient(circle at top, #050515, #000);
+}
+
+/* 🌙 LOADING */
+#loadingScreen {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.loadingText {
+  font-family: "Great Vibes", cursive;
+  font-size: 2.8em;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px white; }
+  to { text-shadow: 0 0 30px #ff4d6d; }
+}
+
+.bar {
+  width: 60%;
+  height: 12px;
+  border-radius: 10px;
+  border: 1px solid white;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.progress {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff4d6d, #fff, #0ff);
+  animation: load 3.5s forwards;
+}
+
+@keyframes load {
+  to { width: 100%; }
+}
+
+/* 🌌 MAIN */
+.container {
+  margin-top: 10%;
+  opacity: 0;
+  transform: translateY(25px);
+  transition: 1.8s ease;
+}
+
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* TEXT */
+h1 {
+  font-family: "Great Vibes", cursive;
+  font-size: 4em;
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.8em;
+  color: #ffd6e0;
+}
+
+p {
+  font-size: 1.2em;
+}
+
+/* BUTTONS */
+button {
+  padding: 14px 22px;
+  margin: 10px;
+  font-size: 16px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: white;
+  color: #ff4d6d;
+  font-weight: bold;
+}
+
+/* 🌟 STARS */
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.2; }
+  to { opacity: 1; }
+}
+
+/* 🌸 LILIES */
+.lily {
+  position: absolute;
+  font-size: 20px;
+  animation: float 8s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh) rotate(0deg); }
+  to { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* 💖 HEARTS + CONFETTI */
+.heart {
+  position: fixed;
+  font-size: 18px;
+  animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+  to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+/* 🌙 MOON */
+.moon {
+  position: absolute;
+  top: 60px;
+  left: -120px;
+  width: 90px;
+  height: 90px;
+  background: radial-gradient(circle, #fff, #ddd);
+  border-radius: 50%;
+  box-shadow: 0 0 35px white;
+  animation: moonMove 30s linear infinite;
+}
+
+@keyframes moonMove {
+  0% { left: -120px; top: 60px; }
+  50% { top: 30px; }
+  100% { left: 110%; top: 80px; }
+}
+
+/* 🌠 SHOOTING STAR */
+.shooting-star {
+  position: fixed;
+  width: 2px;
+  height: 2px;
+  background: white;
+  box-shadow: 0 0 10px white;
+  opacity: 0;
+  transform: rotate(45deg);
+  animation: shoot 1.2s linear forwards;
+}
+
+@keyframes shoot {
+  0% { opacity: 0; transform: translate(0,0) rotate(45deg); }
+  10% { opacity: 1; }
+  100% { opacity: 0; transform: translate(400px, 400px) rotate(45deg); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌙 LOADING -->
+<div id="loadingScreen">
+  <div class="loadingText">🎬 Loading Your Birthday Movie...</div>
+  <div class="bar"><div class="progress"></div></div>
+</div>
+
+<!-- 🌌 MAIN -->
+<div class="container" id="main">
+
+  <div class="moon"></div>
+
+  <h1>🎂 Happy Birthday 🎂</h1>
+  <h2>💖 Paw Baw Shae 💖</h2>
+  <p>Under this endless sky, you are my brightest wish 🌙✨</p>
+
+  <button onclick="startShow()">Celebrate 🎊</button>
+  <button onclick="playMusic()">Play Music 🎶</button>
+
+</div>
+
+<!-- 🎶 AUDIO -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8b1f7f3b2.mp3?filename=happy-birthday-to-you-piano-version-112842.mp3">
+</audio>
+
+<audio id="heartbeat" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2021/09/02/audio_3b3d0b0c9c.mp3?filename=heartbeat-ambient-1-6263.mp3">
+</audio>
+
+<script>
+
+/* 🌟 STARS */
+for (let i = 0; i < 120; i++) {
+  let s = document.createElement("div");
+  s.className = "star";
+  s.style.top = Math.random() * 100 + "vh";
+  s.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(s);
+}
+
+/* 🌸 LILIES */
+function spawnLilies() {
+  for (let i = 0; i < 25; i++) {
+    let l = document.createElement("div");
+    l.className = "lily";
+    l.innerHTML = "🌸";
+    l.style.left = Math.random() * 100 + "vw";
+    l.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    document.body.appendChild(l);
+    setTimeout(() => l.remove(), 9000);
+  }
+}
+
+/* 💖 HEARTS */
+function hearts() {
+  for (let i = 0; i < 80; i++) {
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = ["💖","✨","🎉","🌟"][Math.floor(Math.random()*4)];
+    h.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 5000);
+  }
+}
+
+/* 🌠 SHOOTING STAR */
+function shootingStar() {
+  let s = document.createElement("div");
+  s.className = "shooting-star";
+  s.style.top = Math.random() * 40 + "vh";
+  s.style.left = Math.random() * 80 + "vw";
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 1200);
+}
+setInterval(shootingStar, 10000);
+
+/* 🎬 START EXPERIENCE */
+function startShow() {
+  spawnLilies();
+  hearts();
+}
+
+/* 🎶 MUSIC SYNC */
+function playMusic() {
+  document.getElementById("music").play().catch(()=>{});
+  document.getElementById("heartbeat").play().catch(()=>{});
+
+  // heartbeat pulse effect
+  setInterval(() => {
+    document.body.style.filter = "brightness(1.1)";
+    setTimeout(() => {
+      document.body.style.filter = "brightness(1)";
+    }, 400);
+  }, 2000);
+}
+
+/* 🌙 LOADING → MAIN */
+setTimeout(() => {
+  document.getElementById("loadingScreen").style.display = "none";
+  document.getElementById("main").classList.add("show");
+}, 3500);
+
+</script>
+
+</body>
+</html>
